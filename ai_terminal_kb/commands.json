@@ -1,0 +1,152 @@
+{
+  "nmap": {
+    "command": "nmap",
+    "description": "Network mapper - security scanner for network discovery and security auditing",
+    "usage": "nmap [Scan Type(s)] [Options] {target specification}",
+    "examples": [
+      "nmap -sn 192.168.1.0/24  # Ping scan",
+      "nmap -sS -O target.com   # Stealth scan with OS detection",
+      "nmap -sV -p 80,443 target.com  # Service version detection"
+    ],
+    "category": "pentesting",
+    "tags": [
+      "network",
+      "scanning",
+      "security",
+      "reconnaissance"
+    ],
+    "man_page": null
+  },
+  "hydra": {
+    "command": "hydra",
+    "description": "Parallelized login cracker which supports numerous protocols to attack",
+    "usage": "hydra [options] target service [options]",
+    "examples": [
+      "hydra -l admin -P passwords.txt ssh://target.com",
+      "hydra -L users.txt -p password123 ftp://target.com",
+      "hydra -l admin -P rockyou.txt http-post-form 'login.php:user=^USER^&pass=^PASS^:F=incorrect'"
+    ],
+    "category": "pentesting",
+    "tags": [
+      "password",
+      "bruteforce",
+      "cracking",
+      "authentication"
+    ],
+    "man_page": null
+  },
+  "sqlmap": {
+    "command": "sqlmap",
+    "description": "Automatic SQL injection and database takeover tool",
+    "usage": "sqlmap [options]",
+    "examples": [
+      "sqlmap -u 'http://target.com/page.php?id=1'",
+      "sqlmap -u 'http://target.com/page.php?id=1' --dbs",
+      "sqlmap -u 'http://target.com/page.php?id=1' -D database --tables"
+    ],
+    "category": "pentesting",
+    "tags": [
+      "sql",
+      "injection",
+      "database",
+      "web",
+      "exploitation"
+    ],
+    "man_page": null
+  },
+  "systemctl": {
+    "command": "systemctl",
+    "description": "Control the systemd system and service manager",
+    "usage": "systemctl [OPTIONS...] COMMAND [NAME...]",
+    "examples": [
+      "systemctl start nginx     # Start service",
+      "systemctl stop nginx      # Stop service",
+      "systemctl status nginx    # Check service status",
+      "systemctl enable nginx    # Enable service at boot"
+    ],
+    "category": "sysadmin",
+    "tags": [
+      "service",
+      "systemd",
+      "daemon",
+      "management"
+    ],
+    "man_page": null
+  },
+  "docker": {
+    "command": "docker",
+    "description": "Docker container platform",
+    "usage": "docker [OPTIONS] COMMAND [ARG...]",
+    "examples": [
+      "docker run -it ubuntu bash           # Run interactive container",
+      "docker ps -a                         # List all containers",
+      "docker build -t myapp .              # Build image",
+      "docker-compose up -d                 # Start services"
+    ],
+    "category": "sysadmin",
+    "tags": [
+      "container",
+      "virtualization",
+      "deployment",
+      "orchestration"
+    ],
+    "man_page": null
+  },
+  "git": {
+    "command": "git",
+    "description": "Distributed version control system",
+    "usage": "git [--version] [--help] [-C <path>] [-c name=value] [<command> [<args>]]",
+    "examples": [
+      "git clone https://github.com/user/repo.git",
+      "git add . && git commit -m 'message'",
+      "git push origin main",
+      "git pull origin main"
+    ],
+    "category": "development",
+    "tags": [
+      "version-control",
+      "vcs",
+      "collaboration",
+      "source-code"
+    ],
+    "man_page": null
+  },
+  "find": {
+    "command": "find",
+    "description": "Search for files in a directory hierarchy",
+    "usage": "find [-H] [-L] [-P] [-D debugopts] [-Olevel] [path...] [expression]",
+    "examples": [
+      "find . -name '*.txt'                 # Find text files",
+      "find / -size +100M                   # Find large files",
+      "find . -type f -mtime -7            # Find files modified in last 7 days",
+      "find . -name '*.log' -exec rm {} \\;  # Find and delete log files"
+    ],
+    "category": "general",
+    "tags": [
+      "file",
+      "search",
+      "filesystem",
+      "utility"
+    ],
+    "man_page": null
+  },
+  "grep": {
+    "command": "grep",
+    "description": "Print lines matching a pattern",
+    "usage": "grep [OPTION...] PATTERNS [FILE...]",
+    "examples": [
+      "grep 'error' /var/log/syslog         # Search for errors in log",
+      "grep -r 'function_name' src/         # Recursive search",
+      "grep -i 'warning' *.log              # Case-insensitive search",
+      "grep -v 'debug' file.txt             # Invert match"
+    ],
+    "category": "general",
+    "tags": [
+      "text",
+      "search",
+      "pattern",
+      "filter"
+    ],
+    "man_page": null
+  }
+}

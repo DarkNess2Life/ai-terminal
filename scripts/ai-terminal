@@ -1,0 +1,45 @@
+#!/bin/bash
+"""
+AI Terminal Launcher Script
+Linux Application Launcher
+"""
+
+# Get the directory where this script is located
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
+
+# Check if Python is available
+if ! command -v python3 &> /dev/null; then
+    echo "Python 3 is required but not installed."
+    echo "Please install Python 3.8 or higher:"
+    echo "  Ubuntu/Debian: sudo apt install python3 python3-pip"
+    echo "  RHEL/CentOS: sudo dnf install python3 python3-pip"
+    echo "  Arch: sudo pacman -S python python-pip"
+    exit 1
+fi
+
+# Check Python version
+PYTHON_VERSION=$(python3 -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')")
+REQUIRED_VERSION="3.8"
+
+if [ "$(printf '%s\n' "$REQUIRED_VERSION" "$PYTHON_VERSION" | sort -V | head -n1)" != "$REQUIRED_VERSION" ]; then
+    echo "Python $REQUIRED_VERSION or higher is required. Found: $PYTHON_VERSION"
+    echo "Please upgrade Python:"
+    echo "  Ubuntu/Debian: sudo apt install python3.9"
+    echo "  RHEL/CentOS: sudo dnf install python3.9"
+    exit 1
+fi
+
+# Check if required packages are installed
+python3 -c "import prompt_toolkit, rich" 2>/dev/null
+if [ $? -ne 0 ]; then
+    echo "Required packages not found. Installing dependencies..."
+    python3 -m pip install --user prompt_toolkit rich
+fi
+
+# Change to project directory
+cd "$PROJECT_DIR"
+
+# Launch AI Terminal
+echo "🤖 Starting AI Terminal..."
+python3 ai_terminal.py "$@"
